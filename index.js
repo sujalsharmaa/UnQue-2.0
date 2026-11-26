@@ -11,6 +11,7 @@ import {notFound, errorMiddleware} from "./middleware/error.js"
 import userRoutes from "./routes/user.js"
 import professorRoutes from "./routes/proff.js"
 import generalRoutes from "./routes/general.js"
+import healthRoutes from "./routes/health.js"
 
 
 dotenv.config();
@@ -26,6 +27,7 @@ app.use(cors());
 app.use('/users', userRoutes);
 app.use('/professor',professorRoutes);
 app.use('/general', generalRoutes);
+app.use('/health', healthRoutes);
 app.use(notFound)
 app.use(errorMiddleware)
 const PORT = process.env.PORT  || 5001;
